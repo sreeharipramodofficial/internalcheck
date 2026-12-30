@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internal Check — Login (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="29d0503518e07ace===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0D9488',
+        'success': '#006A61',
+        'warning': '#A73400',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#006F66',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Work Sans"', 'sans-serif'],
+        'body': ['"Work Sans"', 'sans-serif'],
+        'label': ['"Work Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between">
+    <header class="w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvHKb2mi592HBzVsciSYSkZygwGTYja2ldcUwOH7X4bwOaQ9DFTiLrNv0zChp-bc-tsYGOfs6yC3fUXIQDLvUUQm8BdLjeVIIYj9IToXbmuicGDOepH91kBLHOeCxSEoBsdMRKls6MF9Bu8U7vIIZUE7oHVPlGlzXKgZDmd6_RycUoe6GswhuETpZkwn9_9L6odO-mieOeMtA4KxPRo34rfOggyEjEWYy3lYnq_tgkTCx_PLFf7aNJVg" alt="Internal Check game icon" class="w-8 h-8 rounded-sm object-cover border border-light-outline-variant" data-stitch-original-src="adb9c15af2b5ddc1===../../uploads/screenshot-2026-12-30-144955-12fa60.png">
+          <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Internal Check</span>
+        </div>
+        <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Term 2</span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="flex flex-col gap-gutter-xs">
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="self-start inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-xs bg-light-secondary-container text-light-on-secondary-container">
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Reading-Based Study Check</span>
+        </span>
+        <h1 class="font-headline text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          Only the prepared reach the top.
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Sign in with your name and password to play topic checks and view your rank.
+        </p>
+      </section>
+
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="outlined" class="flex flex-col gap-gutter-md p-gutter-lg rounded-sm bg-light-surface-container-lowest border border-light-outline-variant">
+        <div class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-md bg-light-surface-container-low border border-light-outline-variant" role="tablist" aria-label="Account role">
+          <button id="m-role-student" type="button" role="tab" aria-selected="true" class="py-gutter-sm px-gutter-sm rounded-xs bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Student</span>
+          </button>
+          <button id="m-role-teacher" type="button" role="tab" aria-selected="false" class="py-gutter-sm px-gutter-sm rounded-xs bg-transparent text-light-on-surface-variant font-body text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Teacher</span>
+          </button>
+        </div>
+
+        <form id="m-login-form" class="flex flex-col gap-gutter-md" novalidate>
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+            <span id="m-name-label" class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Student Name</span>
+            <input id="m-name-input" type="text" required placeholder="e.g. Maya Patel" value="Maya Patel" class="w-full px-gutter-md py-gutter-sm min-h-[44px] rounded-xs bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none font-body text-body-md">
+          </label>
+
+          <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Password</span>
+            <input id="m-password-input" type="password" autocomplete="current-password" required placeholder="Enter password" value="study2026" class="w-full px-gutter-md py-gutter-sm min-h-[44px] rounded-xs bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none font-body text-body-md">
+          </label>
+
+          <a id="m-submit-btn" href="../home-mobile/HomeMobile.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[48px] rounded-md bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span id="m-submit-label" class="font-body text-label-lg" data-design-text-token="label-lg">Sign In to Play</span>
+          </a>
+        </form>
+      </article>
+    </main>
+
+    <footer class="w-full border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-md text-center">
+      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Internal Check · Classroom Study Game</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var role = 'student';
+      var studentBtn = document.getElementById('m-role-student');
+      var teacherBtn = document.getElementById('m-role-teacher');
+      var nameLabel = document.getElementById('m-name-label');
+      var nameInput = document.getElementById('m-name-input');
+      var submitBtn = document.getElementById('m-submit-btn');
+      var submitLabel = document.getElementById('m-submit-label');
+
+      function setRole(next) {
+        role = next;
+        var isStudent = role === 'student';
+        studentBtn.setAttribute('aria-selected', String(isStudent));
+        teacherBtn.setAttribute('aria-selected', String(!isStudent));
+        studentBtn.className = isStudent
+          ? 'py-gutter-sm px-gutter-sm rounded-xs bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change'
+          : 'py-gutter-sm px-gutter-sm rounded-xs bg-transparent text-light-on-surface-variant font-body text-label-md transition-colors duration-state-change';
+        teacherBtn.className = !isStudent
+          ? 'py-gutter-sm px-gutter-sm rounded-xs bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change'
+          : 'py-gutter-sm px-gutter-sm rounded-xs bg-transparent text-light-on-surface-variant font-body text-label-md transition-colors duration-state-change';
+        nameLabel.textContent = isStudent ? 'Student Name' : 'Teacher Name';
+        nameInput.value = isStudent ? 'Maya Patel' : 'Ms. Elena Brooks';
+        submitLabel.textContent = isStudent ? 'Sign In to Play' : 'Sign In as Teacher';
+      }
+
+      studentBtn.addEventListener('click', function () { setRole('student'); });
+      teacherBtn.addEventListener('click', function () { setRole('teacher'); });
+      submitBtn.addEventListener('click', function () {
+        try {
+          sessionStorage.setItem('ic_user_name', nameInput.value.trim() || 'Maya Patel');
+          sessionStorage.setItem('ic_user_role', role);
+        } catch (err) {}
+      });
+    })();
+  </script>
+
+
+</body></html>

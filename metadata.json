@@ -1,0 +1,6 @@
+{
+  "name": "Internal Check",
+  "description": "Reading-based classroom study check game where students complete timed comprehension checks and climb the class rank, with a teacher console for managing topics and tracking progress.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
