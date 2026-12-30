@@ -6,16 +6,7 @@ export const BRAND_ICON_PRIMARY_URL =
 export const BRAND_ICON_FALLBACK_URL =
   '/src/assets/images/internal_check_icon_1798624165067.jpg';
 
-export const DEFAULT_ROSTER: string[] = [
-  'Maya Patel',
-  'Liam Chen',
-  'Sofia Morales',
-  'Noah Williams',
-  'Amara Okafor',
-  'Ethan Park',
-  'Hanna Lindholm',
-  'David Reyes',
-];
+export const DEFAULT_ROSTER: string[] = [];
 
 export const INITIAL_TOPICS: StudyTopic[] = [
   // LEVEL 1 — PDF Page 1
@@ -2266,24 +2257,4 @@ function makeSeedAttempt(
   };
 }
 
-export const INITIAL_ATTEMPTS: CheckAttempt[] = [
-  // Maya Patel starts with Levels 1 & 2 cleared so Level 3 glows as active right away!
-  makeSeedAttempt('s-maya-1', 'Maya Patel', 'ic-lvl-1-intro', 680, 100, 3, 42, '2026-12-27T10:15:00Z'),
-  makeSeedAttempt('s-maya-2', 'Maya Patel', 'ic-lvl-2-principles', 610, 88, 2, 58, '2026-12-28T14:30:00Z'),
-
-  makeSeedAttempt('s-liam-1', 'Liam Chen', 'ic-lvl-1-intro', 700, 100, 3, 36, '2026-12-26T09:10:00Z'),
-  makeSeedAttempt('s-liam-2', 'Liam Chen', 'ic-lvl-2-principles', 675, 100, 3, 48, '2026-12-27T11:20:00Z'),
-  makeSeedAttempt('s-liam-3', 'Liam Chen', 'ic-lvl-3-advantages', 640, 92, 3, 51, '2026-12-28T16:40:00Z'),
-
-  makeSeedAttempt('s-sofia-1', 'Sofia Morales', 'ic-lvl-1-intro', 660, 95, 3, 44, '2026-12-26T15:00:00Z'),
-  makeSeedAttempt('s-sofia-2', 'Sofia Morales', 'ic-lvl-2-principles', 620, 88, 2, 62, '2026-12-27T18:10:00Z'),
-  makeSeedAttempt('s-sofia-3', 'Sofia Morales', 'ic-lvl-3-advantages', 580, 82, 2, 65, '2026-12-28T19:05:00Z'),
-
-  makeSeedAttempt('s-noah-1', 'Noah Williams', 'ic-lvl-1-intro', 640, 92, 3, 49, '2026-12-27T08:40:00Z'),
-  makeSeedAttempt('s-noah-2', 'Noah Williams', 'ic-lvl-2-principles', 560, 80, 2, 74, '2026-12-28T12:15:00Z'),
-
-  makeSeedAttempt('s-amara-1', 'Amara Okafor', 'ic-lvl-1-intro', 690, 100, 3, 39, '2026-12-26T13:25:00Z'),
-  makeSeedAttempt('s-ethan-1', 'Ethan Park', 'ic-lvl-1-intro', 540, 76, 2, 81, '2026-12-27T16:50:00Z'),
-  makeSeedAttempt('s-hanna-1', 'Hanna Lindholm', 'ic-lvl-1-intro', 590, 84, 2, 67, '2026-12-28T11:00:00Z'),
-  makeSeedAttempt('s-david-1', 'David Reyes', 'ic-lvl-1-intro', 500, 70, 1, 93, '2026-12-28T17:12:00Z'),
-];
+export const INITIAL_ATTEMPTS: CheckAttempt[] = [];

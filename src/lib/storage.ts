@@ -1,8 +1,8 @@
 import { DEFAULT_ROSTER, INITIAL_ATTEMPTS, INITIAL_TOPICS } from '../data/curriculum';
 import type { AppState, CheckAttempt, StudyTopic, UserSession } from '../types';
 
-const STATE_KEY = 'internal_check_syllabus_v4';
-const PREV_STATE_KEY = 'internal_check_syllabus_v3';
+const STATE_KEY = 'internal_check_syllabus_v5';
+const PREV_STATE_KEY = 'internal_check_syllabus_v4';
 const SESSION_NAME_KEY = 'ic_user_name';
 const SESSION_ROLE_KEY = 'ic_user_role';
 const SESSION_TIME_KEY = 'ic_user_signed_in_at';
@@ -20,20 +20,6 @@ export function loadAppState(): AppState {
   try {
     const raw = localStorage.getItem(STATE_KEY);
     if (!raw) {
-      // Migrate student attempts, roster, and avatars from v3 while refreshing topics from INITIAL_TOPICS
-      const prevRaw = localStorage.getItem(PREV_STATE_KEY);
-      if (prevRaw) {
-        const prev = JSON.parse(prevRaw) as Partial<AppState>;
-        return {
-          topics: INITIAL_TOPICS,
-          attempts: Array.isArray(prev.attempts) ? prev.attempts : INITIAL_ATTEMPTS,
-          roster: Array.isArray(prev.roster) ? prev.roster : DEFAULT_ROSTER,
-          studentAvatars:
-            prev.studentAvatars && typeof prev.studentAvatars === 'object'
-              ? prev.studentAvatars
-              : {},
-        };
-      }
       return getDefaultState();
     }
     const parsed = JSON.parse(raw) as Partial<AppState>;
@@ -138,17 +124,32 @@ export function computeLeaderboard(
   roster: string[],
   topicIdFilter: string = 'all'
 ): LeaderboardEntry[] {
-  const studentSet = new Set<string>(roster);
-  attempts.forEach((a) => studentSet.add(a.studentName));
+  // Deduplicate students case-insensitively across roster and attempts
+  const canonicalNames = new Map<string, string>();
+  for (const name of roster) {
+    const trimmed = name.trim();
+    if (trimmed && !canonicalNames.has(trimmed.toLowerCase())) {
+      canonicalNames.set(trimmed.toLowerCase(), trimmed);
+    }
+  }
+  for (const a of attempts) {
+    const trimmed = a.studentName.trim();
+    if (trimmed && !canonicalNames.has(trimmed.toLowerCase())) {
+      canonicalNames.set(trimmed.toLowerCase(), trimmed);
+    }
+  }
 
   const rows: Omit<LeaderboardEntry, 'rank'>[] = [];
 
-  studentSet.forEach((studentName) => {
+  canonicalNames.forEach((studentName, lowerKey) => {
     const relevant = attempts.filter(
       (a) =>
-        a.studentName.toLowerCase() === studentName.toLowerCase() &&
+        a.studentName.trim().toLowerCase() === lowerKey &&
         (topicIdFilter === 'all' || a.topicId === topicIdFilter)
     );
+
+    // Only rank students who have completed at least 1 level (e.g., Level 1)
+    if (relevant.length === 0) return;
 
     const firstByTopic = new Map<string, CheckAttempt>();
     for (const attempt of relevant) {
@@ -162,6 +163,8 @@ export function computeLeaderboard(
     }
 
     const firstAttempts = Array.from(firstByTopic.values());
+    if (firstAttempts.length === 0) return;
+
     const totalScore = firstAttempts.reduce((sum, a) => sum + a.score, 0);
     const starsEarned = firstAttempts.reduce(
       (sum, a) => sum + (a.stars ?? (a.accuracy >= 90 ? 3 : a.accuracy >= 70 ? 2 : 1)),

@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, RotateCcw, Search, Trophy } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { getCharacterForStudent } from '../data/characters';
 import { computeLeaderboard } from '../lib/storage';
@@ -176,8 +176,12 @@ export function LeaderboardView({
   onResetDemoData,
 }: LeaderboardViewProps) {
   const [selectedTopicId, setSelectedTopicId] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [page, setPage] = useState(1);
   const [confirmReset, setConfirmReset] = useState(false);
   const [expanded, setExpanded] = useState(true);
+
+  const PAGE_SIZE = 25;
 
   const publishedTopics = useMemo(
     () => topics.filter((t) => t.published),
@@ -188,6 +192,19 @@ export function LeaderboardView({
     () => computeLeaderboard(attempts, roster, selectedTopicId),
     [attempts, roster, selectedTopicId]
   );
+
+  const filteredEntries = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return entries;
+    return entries.filter((e) => e.studentName.toLowerCase().includes(q));
+  }, [entries, searchQuery]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredEntries.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const pagedEntries = useMemo(() => {
+    const start = (safePage - 1) * PAGE_SIZE;
+    return filteredEntries.slice(start, start + PAGE_SIZE);
+  }, [filteredEntries, safePage]);
 
   const myEntry = !isTeacher
     ? entries.find(
@@ -342,105 +359,180 @@ export function LeaderboardView({
         </button>
 
         {expanded && (
-          <div className="px-3 sm:px-5 pt-3 pb-5 flex flex-col gap-2">
-            {/* Column Header Row */}
-            <div className="grid grid-cols-[44px_minmax(0,1fr)_64px_62px_54px] sm:grid-cols-[54px_minmax(0,1fr)_88px_90px_84px_70px] items-center px-3 sm:px-4 py-2 text-[12px] font-semibold text-[#9eb8d1]">
-              <span>#</span>
-              <span>User</span>
-              <span className="hidden sm:block text-right">Quests</span>
-              <span className="text-right">Score</span>
-              <span className="text-right">Exp</span>
-              <span className="text-center">Level</span>
-            </div>
+          <div className="px-3 sm:px-5 pt-3 pb-5 flex flex-col gap-3">
+            {/* Search bar + count for 100+ students */}
+            {entries.length > 0 && (
+              <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                <div className="relative flex-1 min-w-[200px] max-w-xs">
+                  <Search className="w-3.5 h-3.5 text-[#9eb8d1] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => {
+                      setSearchQuery(e.target.value);
+                      setPage(1);
+                    }}
+                    placeholder="Search student name..."
+                    aria-label="Search student on leaderboard"
+                    className="w-full h-9 pl-8 pr-3 rounded-[8px] border border-[#3d5264] bg-[#1e2933] text-[12px] text-white placeholder:text-[#7f9bb5] focus:border-[#88bdf2] focus:outline-none"
+                  />
+                </div>
+                <span className="font-mono text-[11px] text-[#9eb8d1] tabular-nums">
+                  Showing {pagedEntries.length} of {filteredEntries.length} ranked
+                  {entries.length !== filteredEntries.length ? ` (${entries.length} total)` : ''}
+                </span>
+              </div>
+            )}
 
-            {/* Individual Floating Row Cards */}
-            <div className="flex flex-col gap-2">
-              {entries.map((entry) => {
-                const isMe =
-                  !isTeacher &&
-                  entry.studentName.toLowerCase() === currentUserName.toLowerCase();
-                const char = getCharacterForStudent(entry.studentName, studentAvatars);
+            {entries.length === 0 ? (
+              <div className="py-12 px-4 flex flex-col items-center justify-center text-center gap-2.5">
+                <div className="w-12 h-12 rounded-full bg-[#1e2933] border border-[#3d5264] flex items-center justify-center text-[#88bdf2]">
+                  <Trophy className="w-6 h-6" />
+                </div>
+                <p className="font-headline text-[16px] font-semibold text-white">
+                  No students ranked yet
+                </p>
+                <p className="text-[13px] text-[#9eb8d1] max-w-md">
+                  Complete at least Level 1 to earn your position on the class leaderboard.
+                </p>
+              </div>
+            ) : (
+              <>
+                {/* Column Header Row */}
+                <div className="grid grid-cols-[40px_minmax(0,1fr)_52px_56px_48px_46px] sm:grid-cols-[54px_minmax(0,1fr)_72px_78px_82px_72px_66px] items-center px-3 sm:px-4 py-2 text-[12px] font-semibold text-[#9eb8d1]">
+                  <span>#</span>
+                  <span>User</span>
+                  <span className="hidden sm:block text-right">Quests</span>
+                  <span className="text-right">Acc</span>
+                  <span className="text-right">Score</span>
+                  <span className="text-right">Exp</span>
+                  <span className="text-center">Level</span>
+                </div>
 
-                return (
-                  <div
-                    key={entry.studentName}
-                    className={`grid grid-cols-[44px_minmax(0,1fr)_64px_62px_54px] sm:grid-cols-[54px_minmax(0,1fr)_88px_90px_84px_70px] items-center px-3 sm:px-4 py-2.5 sm:py-3 rounded-[10px] border transition-colors ${
-                      isMe
-                        ? 'bg-[#364d63] border-[#88bdf2] shadow-[0_0_0_1px_rgba(136,189,242,0.35)]'
-                        : 'bg-[#2f404f] border-[#3d5264] hover:bg-[#35485a]'
-                    }`}
-                  >
-                    {/* Rank Medal / Number */}
-                    <div className="flex items-center justify-start">
-                      <RankMedal rank={entry.rank} />
-                    </div>
+                {/* Individual Floating Row Cards (supports 100+ students cleanly) */}
+                <div className="flex flex-col gap-2 max-h-[620px] overflow-y-auto pr-0.5">
+                  {pagedEntries.map((entry) => {
+                    const isMe =
+                      !isTeacher &&
+                      entry.studentName.toLowerCase() === currentUserName.toLowerCase();
+                    const char = getCharacterForStudent(entry.studentName, studentAvatars);
 
-                    {/* Selected Character Avatar + Student Name */}
-                    <div className="flex items-center gap-3 min-w-0 pr-2">
+                    return (
                       <div
-                        className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#222e39] border-2 flex items-center justify-center overflow-hidden shrink-0 shadow-sm"
-                        style={{
-                          borderColor:
-                            entry.rank === 1
-                              ? '#ffd152'
-                              : entry.rank === 2
-                              ? '#bdddfc'
-                              : entry.rank === 3
-                              ? '#e69f68'
-                              : char.accent,
-                        }}
+                        key={entry.studentName}
+                        className={`grid grid-cols-[40px_minmax(0,1fr)_52px_56px_48px_46px] sm:grid-cols-[54px_minmax(0,1fr)_72px_78px_82px_72px_66px] items-center px-3 sm:px-4 py-2.5 sm:py-3 rounded-[10px] border transition-colors ${
+                          isMe
+                            ? 'bg-[#364d63] border-[#88bdf2] shadow-[0_0_0_1px_rgba(136,189,242,0.35)]'
+                            : 'bg-[#2f404f] border-[#3d5264] hover:bg-[#35485a]'
+                        }`}
                       >
-                        <img
-                          src={char.src}
-                          alt={entry.studentName}
-                          className="w-9 h-9 sm:w-10 sm:h-10 object-contain translate-y-0.5"
-                          style={{ imageRendering: 'pixelated' }}
-                        />
-                      </div>
-                      <div className="min-w-0 flex flex-col">
-                        <div className="flex items-center gap-1.5 min-w-0">
-                          <span className="font-semibold text-[14px] sm:text-[15px] text-white truncate">
-                            {entry.studentName}
-                          </span>
-                          {isMe && (
-                            <span className="text-[11px] font-mono font-bold text-[#88bdf2] shrink-0">
-                              (You)
-                            </span>
-                          )}
+                        {/* Rank Medal / Number */}
+                        <div className="flex items-center justify-start">
+                          <RankMedal rank={entry.rank} />
                         </div>
-                        <span className="text-[11px] text-[#9eb8d1] truncate">
-                          {entry.accuracy > 0 ? `${entry.accuracy}% accuracy` : 'Unranked'}
-                        </span>
+
+                        {/* Selected Character Avatar + Student Name */}
+                        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 pr-2">
+                          <div
+                            className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#222e39] border-2 flex items-center justify-center overflow-hidden shrink-0 shadow-sm"
+                            style={{
+                              borderColor:
+                                entry.rank === 1
+                                  ? '#ffd152'
+                                  : entry.rank === 2
+                                  ? '#bdddfc'
+                                  : entry.rank === 3
+                                  ? '#e69f68'
+                                  : char.accent,
+                            }}
+                          >
+                            <img
+                              src={char.src}
+                              alt={entry.studentName}
+                              className="w-8 h-8 sm:w-10 sm:h-10 object-contain translate-y-0.5"
+                              style={{ imageRendering: 'pixelated' }}
+                            />
+                          </div>
+                          <div className="min-w-0 flex flex-col">
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <span className="font-semibold text-[13px] sm:text-[15px] text-white truncate">
+                                {entry.studentName}
+                              </span>
+                              {isMe && (
+                                <span className="text-[11px] font-mono font-bold text-[#88bdf2] shrink-0">
+                                  (You)
+                                </span>
+                              )}
+                            </div>
+                            <span className="text-[11px] text-[#9eb8d1] truncate">
+                              {entry.starsEarned}★ · {entry.topicsCompleted} {entry.topicsCompleted === 1 ? 'level' : 'levels'}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Quests Cleared */}
+                        <div className="hidden sm:block text-right font-mono text-[13px] text-[#d6e7f7] tabular-nums">
+                          {entry.topicsCompleted}/{publishedTopics.length}
+                        </div>
+
+                        {/* Accuracy */}
+                        <div className="text-right font-mono text-[12px] sm:text-[13px] font-semibold text-[#56d19a] tabular-nums">
+                          {entry.accuracy}%
+                        </div>
+
+                        {/* Score */}
+                        <div className="text-right font-mono text-[12px] sm:text-[14px] font-bold text-white tabular-nums">
+                          {entry.totalScore.toLocaleString()}
+                        </div>
+
+                        {/* Compact Exp */}
+                        <div className="text-right font-mono text-[12px] sm:text-[14px] text-[#bdddfc] tabular-nums">
+                          {formatCompactXp(entry.xp)}
+                        </div>
+
+                        {/* Level Circular Progress Ring */}
+                        <div className="flex items-center justify-center">
+                          <LevelProgressRing
+                            level={entry.level}
+                            progress={entry.levelProgress}
+                            rank={entry.rank}
+                          />
+                        </div>
                       </div>
-                    </div>
+                    );
+                  })}
+                </div>
 
-                    {/* Quests Cleared */}
-                    <div className="hidden sm:block text-right font-mono text-[13px] text-[#d6e7f7] tabular-nums">
-                      {entry.topicsCompleted}/{publishedTopics.length}
-                    </div>
-
-                    {/* Score */}
-                    <div className="text-right font-mono text-[13px] sm:text-[14px] font-bold text-white tabular-nums">
-                      {entry.totalScore.toLocaleString()}
-                    </div>
-
-                    {/* Compact Exp */}
-                    <div className="text-right font-mono text-[13px] sm:text-[14px] text-[#bdddfc] tabular-nums">
-                      {formatCompactXp(entry.xp)}
-                    </div>
-
-                    {/* Level Circular Progress Ring */}
-                    <div className="flex items-center justify-center">
-                      <LevelProgressRing
-                        level={entry.level}
-                        progress={entry.levelProgress}
-                        rank={entry.rank}
-                      />
+                {/* Pagination Controls for 100+ Students */}
+                {totalPages > 1 && (
+                  <div className="flex items-center justify-between pt-2 border-t border-[#3c4f61] text-[12px] text-[#bdddfc]">
+                    <span className="font-mono tabular-nums">
+                      Page {safePage} of {totalPages}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        disabled={safePage <= 1}
+                        onClick={() => setPage((p) => Math.max(1, p - 1))}
+                        className="inline-flex items-center gap-1 h-8 px-2.5 rounded-[6px] border border-[#3d5264] bg-[#1e2933] hover:bg-[#2a3947] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                        <span>Prev</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={safePage >= totalPages}
+                        onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                        className="inline-flex items-center gap-1 h-8 px-2.5 rounded-[6px] border border-[#3d5264] bg-[#1e2933] hover:bg-[#2a3947] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                      >
+                        <span>Next</span>
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
                     </div>
                   </div>
-                );
-              })}
-            </div>
+                )}
+              </>
+            )}
           </div>
         )}
       </section>

@@ -17,8 +17,8 @@ export function LoginView({
   completedChecksCount,
 }: LoginViewProps) {
   const [role, setRole] = useState<UserRole>('student');
-  const [name, setName] = useState('Maya Patel');
-  const [password, setPassword] = useState('study2026');
+  const [name, setName] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -27,13 +27,8 @@ export function LoginView({
   function handleRoleChange(nextRole: UserRole) {
     setRole(nextRole);
     setError(null);
-    if (nextRole === 'student') {
-      setName('Maya Patel');
-      setPassword('study2026');
-    } else {
-      setName('');
-      setPassword('');
-    }
+    setName('');
+    setPassword('');
   }
 
   function handleSubmit(e: FormEvent) {
